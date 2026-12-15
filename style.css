@@ -14,8 +14,8 @@ h1,h2,h3,h4 { color: #15202a; line-height: 1.48 }
 h1 { font-size: 2rem; margin-bottom: .38rem }
 h2 { margin: 1.37rem 0 .44rem; font-size: 1.5rem }
 h3 { margin: .92rem 0 .22rem; font-size: 1.115rem }
-#projects h3 { font-size:1.28rem; margin:1.5rem 0 .35rem }
-#projects > section:first-of-type h3 { margin-top:.62rem }
+:is(#projects,#skills) h3 { font-size:1.28rem; margin:1.5rem 0 .35rem }
+:is(#projects,#skills) > section:first-of-type h3 { margin-top:.62rem }
 h4 { font-size:1.105rem; margin:1rem 0 .24rem }
 h4 a { font-size:.93rem; font-weight:400; white-space:nowrap }
 section > article:first-of-type h4 { margin-top:.5rem }
@@ -45,7 +45,7 @@ article.paper h2+p { margin-top:.35rem }
   h1 { font-size:1.72rem }
   h2 { font-size:1.3rem; margin-top:1.25rem }
   h3,h4 { font-size:1.06rem }
-  #projects h3 { font-size:1.18rem }
+  :is(#projects,#skills) h3 { font-size:1.18rem }
   .info { font-size:.92rem; row-gap:.36rem }
   .info a { padding-inline:.58rem }
   .info a:first-child { flex-basis:100%; padding:0 }
@@ -73,7 +73,7 @@ article.paper h2+p { margin-top:.35rem }
   p+p,article.paper h2+p { margin-top:0 }
   h2,h3,h4 { break-after:avoid }
   main article,.edu { break-inside:avoid }
-  #projects h3, #projects > section:first-of-type h3 { font-size:11.5pt; margin:6pt 0 2pt }
+  :is(#projects,#skills) h3, :is(#projects,#skills) > section:first-of-type h3 { font-size:11.5pt; margin:6pt 0 2pt }
   h4 a { font-size:9pt }
   a { text-decoration:none; color:inherit }
 }
