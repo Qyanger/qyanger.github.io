@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>邱宇阳 Yuyang Qiu · 南京大学</title>
+<meta name="description" content="邱宇阳，南京大学软件工程硕士在读。研究大模型推理系统与具身智能，分享 JEPA 世界模型、GPU 算子、Agent 与开源项目。">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+<script defer src="projects.js"></script><script defer src="app.js"></script>
+</head>
+<body id="home">
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+<symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.11.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.06-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.38.97.1-.75.4-1.26.73-1.55-2.58-.3-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.19-3.12-.12-.3-.52-1.48.11-3.08 0 0 .98-.31 3.2 1.19a11 11 0 0 1 5.8 0c2.22-1.5 3.2-1.19 3.2-1.19.63 1.6.23 2.78.11 3.08a4.5 4.5 0 0 1 1.19 3.12c0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.18c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="cv" viewBox="0 0 24 24"><path d="M6 2.5h8l5 5V21H5V2.5zM14 3v5h5M9 12h6m-6 4h6"/></symbol>
+<symbol id="hat" viewBox="0 0 24 24"><path d="m1 9 11-5 11 5-11 5ZM5 11v6q7 5 14 0v-6m3-1v7"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10A7.1 7.1 0 0 0 21 13z"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6m12.8 12.8L20 20M4 20l1.6-1.6M18.4 5.6 20 4"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a href="#home" class="brand"><img src="mark.svg" alt="" width="31" height="31">Yuyang Qiu</a>
+<nav id="nav"><a href="#home" class="active">首页</a><a href="#projects">项目</a><a href="#experience">个人经历</a><a href="#community">开源与竞赛</a></nav>
+<div class="tools"><button id="theme" aria-label="切换深色模式"><svg><use href="#moon"/></svg></button><a href="https://github.com/Qyanger" target="_blank" rel="noopener" aria-label="GitHub 主页"><svg><use href="#github"/></svg></a>
+<button id="menu" aria-label="导航菜单" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
+</div></header>
+<main>
+<section class="hero"><div class="wrap intro">
+<div class="bio">
+<div class="campus"><svg><use href="#hat"/></svg>南京大学<span></span>软件工程硕士在读</div>
+<h1>邱宇阳 <span>Yuyang Qiu</span></h1>
+<p>我研究<strong>大模型推理系统</strong>与<strong>具身智能</strong>，关注如何在有限显存下加速推理，以及如何让机器人用少量反馈适应新环境。</p>
+<div class="actions"><a class="btn primary" href="mailto:qiuyuyang2022@outlook.com"><svg><use href="#mail"/></svg>联系我</a><a class="btn" href="resume.html"><svg><use href="#cv"/></svg>查看简历</a></div>
+</div>
+<div class="art"><canvas id="cloud" role="img" aria-label="蓝色三维点云曲面，移动指针可改变视角"></canvas></div>
+</div></section>
+<section id="projects" class="wrap section">
+<div class="heading"><h2>项目作品</h2><div class="filters" id="filters" role="group" aria-label="项目分类"></div></div>
+<div id="grid" class="grid"></div><noscript>请开启 JavaScript 浏览项目详情，或查看<a href="resume.html">个人简历</a>。</noscript>
+<div class="all"><button class="btn" id="all">查看全部项目</button></div>
+</section>
+<section id="experience" class="tint"><div class="wrap section">
+<div class="heading"><h2>个人经历</h2></div>
+<div class="background">
+<aside><img src="yuyang.jpg" alt="邱宇阳" width="104" height="131"><div><h3>邱宇阳</h3><p>Yuyang Qiu</p><a href="https://github.com/Qyanger" target="_blank" rel="noopener">@Qyanger</a></div></aside>
+<div class="records">
+<h3>教育背景</h3>
+<div class="school"><b>南京大学</b><span>软件工程 · 硕士</span><time>2026 — 2029（预计）</time></div>
+<div class="school"><b>南京大学</b><span>计算机科学与技术 · 本科</span><time>2022 — 2026</time></div>
+<h3>科研与工程实践</h3>
+<article><h4>视觉世界模型与机器人操控</h4><p>从 Moving MNIST 上的掩码视频预训练，到 Cube 和 PushT 的闭环控制，我用任务成功率、决策耗时和反馈次数衡量模型学到了什么。</p></article>
+<article><h4>推理框架与异构计算</h4><p>在 RTX 4070 SUPER 和昇腾 910B3 上研究计算与数据搬运的开销，从推理服务的缓存管理深入到 Triton、CUDA 和 Ascend C 算子。</p></article>
+<article><h4>SEECODER 教学平台 · 数据开发</h4><p>负责日志采集、请求追踪与离线分析，主导开发 7 个 Hadoop MapReduce 模块，清洗与统计功能已供学院使用。</p></article>
+</div></div></div></section>
+<section id="community" class="wrap section">
+<div class="heading"><h2>开源与竞赛</h2></div>
+<div class="columns"><div><h3>开源贡献</h3>
+<a class="row" href="https://github.com/sgl-project/sglang/pull/53904" target="_blank" rel="noopener"><div><b>SGLang <small>#53904</small></b><p>优化滑动窗口缓存的页级淘汰策略</p></div><em>已提交 PR</em></a>
+<a class="row" href="https://github.com/openvinotoolkit/openvino/pull/39373" target="_blank" rel="noopener"><div><b>OpenVINO <small>#39373</small></b><p>处理张量名中的冒号并补充精度解析测试</p></div><em>已关闭</em></a>
+<a class="row" href="https://github.com/fluid-cloudnative/fluid/pull/4561" target="_blank" rel="noopener"><div><b>Fluid <small>#4561</small></b><p>为 Alluxio 的 TestTransformWorkers 补充注释</p></div><em>已合并</em></a>
+</div><div><h3>竞赛与挑战</h3>
+<a class="row" href="https://cannjudge.cn/public/asic-op-s10/dot/submission/6b1eb0b485ad43bbe0288322" target="_blank" rel="noopener"><div><b>昇腾算子挑战赛</b><p>多核 Dot 算子通过 5 个公开测试点</p></div><em>评测通过</em></a>
+<a class="row" href="#project-kuavo"><div><b>OpenLET 开源具身智能挑战赛</b><p>Kuavo 零件抓取、放置与拨杆任务</p></div><em>仿真部署</em></a>
+<a class="row" href="https://github.com/Qyanger/A344" target="_blank" rel="noopener"><div><b>腾讯 72 小时 Game Jam</b><p>使用 Unity 与 C# 开发解谜游戏 A344</p></div><em>参赛作品</em></a>
+</div></div></section>
+</main>
+<footer><div class="wrap"><div><h2>联系我</h2><div class="email"><a href="mailto:qiuyuyang2022@outlook.com">qiuyuyang2022@outlook.com</a><button aria-label="复制邮箱" class="copy"><svg><use href="#copy"/></svg></button></div></div><a href="https://github.com/Qyanger" target="_blank" rel="noopener"><svg><use href="#github"/></svg>Qyanger</a></div></footer>
+<dialog id="detail" aria-labelledby="detailTitle"><div class="detailBody" id="details"></div><button id="dismiss" aria-label="关闭项目详情"><svg><use href="#close"/></svg></button></dialog>
+<div id="toast" role="status"></div>
+</body></html>
