@@ -61,9 +61,15 @@
       </article>
 
       <article id="project-ascend">
-        <h4>昇腾 910B3 算子挑战赛　<a href="https://cannjudge.cn/public/asic-op-s10/dot/submission/6b1eb0b485ad43bbe0288322">评测记录</a></h4>
-        <p>使用 Ascend C 实现支持 FP32、FP16、BF16 和 INT32 的多核 Dot 算子。针对正负乘积抵消导致的精度损失，引入 TwoSum 向量补偿和乘积误差修正。在百万元素 FP32 强抵消样例上，内核耗时由标量重算版的 <b>1,281.94 μs 降至 25.18 μs</b>。</p>
-        <p>用 msprof 扫描分核配置，按向量长度限制参与归约的核数并压缩跨核写回。长度为 163,841 时，由 40 核调整为 16 核，四种类型的耗时较向量补偿版降低 25%～34%。最终版通过 535 组真机自测和 5 个公开测试点。另用分段多项式与 Horner 法优化 BesselI0e，百万元素 FP32 输入下耗时由 25.45 μs 降至 21.43 μs。</p>
+        <h4>昇腾算子挑战赛 S10 · Ascend 910B3 多精度算子优化</h4>
+        <p>使用 Ascend C 完成 5 个算子的主机端分块策略和设备端内核开发，<b>五题均通过 CANNJudge 评测</b>。在 910B3 上用 msprof 分析搬运、向量计算与跨核归约开销。每题选取一个调优版本，合计 <b>1,850 组常规真机测试均满足精度要求</b>。</p>
+        <p><b>Dot 多核点积</b>　支持 FP32、FP16、BF16 和 INT32。针对正负乘积大幅抵消时的精度损失，用 TwoSum 向量补偿和乘积误差修正替代逐元素标量重算。长度 1,000,003 的 FP32 强抵消样例耗时从 <b>1,281.94 μs 降至 25.18 μs</b>。将每核的局部点积与乘积绝对值之和合并写回。输入长度为 163,841 时，将 40 核调整为 16 核，四种类型耗时较向量补偿版降低 25%～34%。</p>
+        <p><b>ReduceLogSumExp 多轴归约</b>　先减去最大值再求指数和，避免大数溢出。针对非连续归约轴导致的频繁小块搬运，将连续行合并为带步长的 DMA 传输，在片上用掩码排除行尾填充。对形状为 (47, 2, 37, 128) 的 FP32 张量沿轴 (2, 0) 归约时，耗时从 <b>383.62 μs 降至 17.18 μs</b>。42 组跨步访问测试中有 25 组加速。</p>
+        <p><b>Mish 激活函数</b>　将 Softplus 与 Tanh 的组合改写为一次指数运算和后续乘除运算。单块计算时让输入和输出分时复用片上缓冲区，每核单块容量由 7,936 增至 16,128 个元素，多块计算保留双缓冲。对 144 组配置各测两轮，第二轮交换新旧版本的测试顺序，<b>92 组在两轮中均加速</b>，全部配置的耗时比取几何平均后，耗时下降 6.67%。</p>
+        <p><b>PoissonNllLoss 泊松负对数似然损失</b>　分别处理逐元素输出、求和与均值。短向量使用单核静态缓冲区，长向量先在核内分块累加，再跨核归约。将静态缓冲区覆盖范围扩至 3,072 个元素后，长度为 2,049 的 16 组求和与均值配置耗时中位数从 <b>2.75 μs 降至 1.88 μs</b>。</p>
+        <p><b>BesselI0e 缩放修正贝塞尔函数</b>　按各精度的误差容限分别拟合多项式，用 Horner 法求值。模拟 FP16 逐步舍入并搜索邻近系数，BF16 输入保留 FP32 中间计算。按数据类型重新布局片上缓冲区，将每块容量从 4,096 增至 6,656 个元素。长度 4,194,304 的 FP32 输入耗时从 <b>31.60 μs 降至 26.86 μs</b>。</p>
+        <p>以上数据均为指定输入下的真机内核耗时，包含提交后继续调优的版本。</p>
+        <p>CANNJudge 评测记录　<a href="https://cannjudge.cn/public/asic-op-s10/dot/submission/6b1fde4985ad43bbe0a4f23d">Dot</a>　<a href="https://cannjudge.cn/public/asic-op-s10/reduce_log_sum_exp/submission/6b1fd8e685ad43bbe0933723">ReduceLogSumExp</a>　<a href="https://cannjudge.cn/public/asic-op-s10/mish/submission/6b1fe15a85ad43bbe0af3e3c">Mish</a>　<a href="https://cannjudge.cn/public/asic-op-s10/poisson_nll_loss/submission/6b1fc2d785ad43bbe04b5588">PoissonNllLoss</a>　<a href="https://cannjudge.cn/public/asic-op-s10/bessel_i0e/submission/6b1fdd8485ad43bbe0a274d8">BesselI0e</a></p>
       </article>
 
       <article id="project-spec">
