@@ -9,12 +9,17 @@ body {
 }
 .paper, .controls { width: min(54rem, 89%); margin-inline: auto }
 .paper { margin-block: clamp(2rem, 5vw, 4.75rem) 5rem }
-h1,h2,h3,p { margin: 0 }
-h1,h2,h3 { color: #15202a; line-height: 1.48 }
+h1,h2,h3,h4,p { margin: 0 }
+h1,h2,h3,h4 { color: #15202a; line-height: 1.48 }
 h1 { font-size: 2rem; margin-bottom: .38rem }
 h2 { margin: 1.37rem 0 .44rem; font-size: 1.5rem }
 h3 { margin: .92rem 0 .22rem; font-size: 1.115rem }
-section > article:first-of-type h3 { margin-top: .6rem }
+#projects h3 { font-size:1.28rem; margin:1.5rem 0 .35rem }
+#projects > section:first-of-type h3 { margin-top:.62rem }
+h4 { font-size:1.105rem; margin:1rem 0 .24rem }
+h4 a { font-size:.93rem; font-weight:400; white-space:nowrap }
+section > article:first-of-type h4 { margin-top:.5rem }
+#projects article p+p { margin-top:.24rem }
 p+p, article+p { margin-top: .45rem }
 a,button { color:#294963; text-underline-offset: .2em; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: #a8b7c4 }
 a:hover,button:hover { color:#101922; text-decoration-color: currentColor }
@@ -27,7 +32,6 @@ button { padding:0; background:transparent; border:0; font:inherit; cursor:point
 .info a+a { border-left:1px solid #64707a }
 .edu { display:grid; grid-template-columns:7em 1fr auto; font-size:1.085rem; line-height:1.65 }
 .edu time { text-align:right; white-space:nowrap }
-.versions a { margin-right:1.35em; display:inline-block }
 .controls { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.7rem; margin-top:1.5rem; font-size:.94rem }
 .controls div { display:flex; flex-wrap:wrap; gap:.3rem 1.3rem }
 .controls a.active { font-weight:700; color:#15202a; text-decoration:none }
@@ -40,7 +44,8 @@ article.paper h2+p { margin-top:.35rem }
   .cvhead img { width:4.55rem }
   h1 { font-size:1.72rem }
   h2 { font-size:1.3rem; margin-top:1.25rem }
-  h3 { font-size:1.06rem }
+  h3,h4 { font-size:1.06rem }
+  #projects h3 { font-size:1.18rem }
   .info { font-size:.92rem; row-gap:.36rem }
   .info a { padding-inline:.58rem }
   .info a:first-child { flex-basis:100%; padding:0 }
@@ -50,13 +55,12 @@ article.paper h2+p { margin-top:.35rem }
   .controls div { order:3; width:100%; justify-content:space-between; gap: .4rem }
   article.paper { margin-top:1.4rem }
   article.paper .cvhead strong { font-size:.92rem }
-  .versions a { margin-block:.28rem }
 }
 @page { size:A4; margin:12mm 15mm }
 @media print {
   body { font-size:9.2pt; line-height:1.5 }
   .paper,article.paper { width:100%; margin:0 }
-  .controls,.versions,main .info a:last-child { display:none }
+  .controls,main .info a:last-child { display:none }
   .cvhead { grid-template-columns:1fr 78pt; margin-bottom:6pt }
   .cvhead img { width:53pt }
   h1 { font-size:19pt; margin:0 }
@@ -65,9 +69,11 @@ article.paper h2+p { margin-top:.35rem }
   .edu { font-size:10pt; grid-template-columns:7em 1fr auto; margin-bottom:0 }
   .edu time { grid-column:3; text-align:right; font-size:10pt }
   h2 { font-size:13pt; margin:8pt 0 3pt }
-  h3,section > article:first-of-type h3 { font-size:10.2pt; margin:4pt 0 1pt }
+  h3,h4,section > article:first-of-type h4 { font-size:10.2pt; margin:4pt 0 1pt }
   p+p,article.paper h2+p { margin-top:0 }
-  h2,h3 { break-after:avoid }
+  h2,h3,h4 { break-after:avoid }
   main article,.edu { break-inside:avoid }
+  #projects h3, #projects > section:first-of-type h3 { font-size:11.5pt; margin:6pt 0 2pt }
+  h4 a { font-size:9pt }
   a { text-decoration:none; color:inherit }
 }
