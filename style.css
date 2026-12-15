@@ -60,7 +60,7 @@ article.paper h2+p { margin-top:.35rem }
 @media print {
   body { font-size:9.2pt; line-height:1.5 }
   .paper,article.paper { width:100%; margin:0 }
-  .controls,main .info a:last-child { display:none }
+  .controls { display:none }
   .cvhead { grid-template-columns:1fr 78pt; margin-bottom:6pt }
   .cvhead img { width:53pt }
   h1 { font-size:19pt; margin:0 }
