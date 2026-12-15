@@ -30,6 +30,8 @@ button { padding:0; background:transparent; border:0; font:inherit; cursor:point
 .info a { color:#36434b; padding-inline:1rem; text-decoration:none }
 .info a:hover { text-decoration:underline }
 .info a+a { border-left:1px solid #64707a }
+.info .age { color:#36434b; padding-inline:1rem; white-space:nowrap }
+.info .age+a { border-left:1px solid #64707a }
 .edu { display:grid; grid-template-columns:7em 1fr auto; font-size:1.085rem; line-height:1.65 }
 .edu time { text-align:right; white-space:nowrap }
 .controls { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.7rem; margin-top:1.5rem; font-size:.94rem }
@@ -50,6 +52,8 @@ article.paper h2+p { margin-top:.35rem }
   .info a { padding-inline:.58rem }
   .info a:first-child { flex-basis:100%; padding:0 }
   .info a:nth-child(2) { border-left:0 }
+  .info .age { padding-inline:.4rem }
+  .info .age+a { padding-inline:.4rem }
   .edu { grid-template-columns:5.4em 1fr; font-size:1rem; margin-bottom:.55rem }
   .edu time { grid-column:2; font-size:.94rem; text-align:left; color:#36434b }
   .controls div { order:3; width:100%; justify-content:space-between; gap: .4rem }
